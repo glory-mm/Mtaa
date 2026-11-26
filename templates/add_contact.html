@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Contact</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6b7db3;
+            --primary-hover: #5a6b9e;
+            --background: #eef1f6;
+            --surface: #f8fafd;
+            --border: #dde2ec;
+            --dark: #3d4451;
+            --muted: #7a8494;
+        }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px -15px rgba(61, 68, 81, 0.15);
+        }
+        .form-header {
+            margin-bottom: 30px;
+        }
+        .form-header h2 {
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .form-header h2 i {
+            color: var(--primary);
+            background: #e8ecf6;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 20px;
+        }
+        .form-header p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+        .form-control {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 13px;
+            color: var(--dark);
+            transition: .2s;
+        }
+        .form-control:focus {
+            background: var(--surface);
+            border-color: #c2cce0;
+            box-shadow: 0 0 0 3px rgba(107, 125, 179, 0.1);
+        }
+        .btn-save {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            width: 100%;
+            transition: .2s;
+            margin-top: 10px;
+        }
+        .btn-save:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+        .btn-back {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 20px;
+            transition: .2s;
+        }
+        .btn-back:hover {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-card">
+        <a href="{% url 'show' %}" class="btn-back">
+            <i class="bi bi-arrow-left"></i> Back to Directory
+        </a>
+
+        <div class="form-header">
+            <h2>
+                <i class="bi bi-person-plus-fill"></i>
+                New Contact
+            </h2>
+            <p>Fill out the details below to add a new entry to your directory.</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            {% for field in form %}
+            <div class="mb-3">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="text-danger small mt-1" style="font-size: 11px;">
+                        {{ field.errors|striptags }}
+                    </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+
+            <button type="submit" class="btn-save">
+                <i class="bi bi-check2-circle me-2"></i> Save Contact
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>
