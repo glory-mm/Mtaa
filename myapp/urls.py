@@ -7,7 +7,7 @@ urlpatterns = [
     path('error/', views.error, name='error'),
     path('details/', views.details, name='details'),
     path('blog/', views.blog, name='blog'),
-    path('', views.index, name='index'),
+    path('index/', views.index, name='index'),
     path('portfolio/', views.portfolio, name='portfolio'),
     path('service/', views.service, name='service'),
     path('starter/', views.starter, name='starter'),
@@ -16,4 +16,6 @@ urlpatterns = [
     path('edit/<int:id>/', views.edit, name='edit'),
     path('add/', views.add_contact, name='add'),
     path('admin/', admin.site.urls),
+    path('', views.register, name='register'),
+    path('login/', views.login_view, name='login'),
 ]

@@ -93,12 +93,18 @@ def starter(request):
 def edit(request, id):
     contactinfo = Contact.objects.get(id=id)
     if request.method == 'POST':
-        editappointment.name = request.POST.get('name')
-        editappointment.email = request.POST.get('email')
-        editappointment.subject = request.POST.get('subject')
-        editappointment.message = request.POST.get('message')
-        editappointment.save()
+        contactinfo.name = request.POST.get('name')
+        contactinfo.email = request.POST.get('email')
+        contactinfo.subject = request.POST.get('subject')
+        contactinfo.message = request.POST.get('message')
+        contactinfo.save()
         return redirect('/show')
     else:
         return render(request, 'edit.html', {'contactinfo': contactinfo})
+    
+def register(request):
+    return render(request, 'register.html')
+
+def login_view(request):
+    return render(request, 'login.html')
     
