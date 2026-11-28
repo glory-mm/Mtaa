@@ -16,6 +16,7 @@
             margin: 0;
             background-color: #f4f7fb;
             font-family: 'Segoe UI', sans-serif;
+            color: #26364d;
         }
 
         .login-section {
@@ -40,12 +41,12 @@
         .login-title {
             font-size: 30px;
             font-weight: 700;
-            color: #37517e;
+            color: #243b63;
             margin-bottom: 10px;
         }
 
         .login-subtitle {
-            color: #8994a5;
+            color: #5e6b7d;
             font-size: 14px;
             margin-bottom: 35px;
         }
@@ -53,7 +54,7 @@
         .form-label {
             font-size: 14px;
             font-weight: 600;
-            color: #37517e;
+            color: #243b63;
             margin-bottom: 9px;
         }
 
@@ -68,15 +69,15 @@
         }
 
         .form-control:focus {
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+            border-color: #075985;
+            box-shadow: 0 0 0 3px rgba(7, 89, 133, 0.18);
             background-color: #ffffff;
         }
 
         .login-btn {
             width: 100%;
             height: 52px;
-            background-color: #37517e;
+            background-color: #075985;
             color: white;
             border: none;
             border-radius: 9px;
@@ -87,34 +88,34 @@
         }
 
         .login-btn:hover {
-            background-color: #263f65;
+            background-color: #064f74;
             color: white;
         }
 
         .forgot-link {
-            color: #0ea5e9;
+            color: #075985;
             text-decoration: none;
             font-size: 13px;
         }
 
         .forgot-link:hover {
-            color: #37517e;
+            color: #243b63;
             text-decoration: underline;
         }
 
         .register-text {
             font-size: 14px;
-            color: #7d8998;
+            color: #5e6b7d;
         }
 
         .register-link {
-            color: #0ea5e9;
+            color: #075985;
             font-weight: 600;
             text-decoration: none;
         }
 
         .register-link:hover {
-            color: #37517e;
+            color: #243b63;
             text-decoration: underline;
         }
 
@@ -149,7 +150,7 @@
                     <div class="login-content">
 
                         <div class="mb-5">
-                            <h2 class="fw-bold" style="color: #37517e;">
+                            <h2 class="fw-bold" style="color: #243b63;">
                                 Welcome!
                             </h2>
 
@@ -164,7 +165,14 @@
                             Enter your credentials below to continue.
                         </p>
 
-                        <form style="width: 100%;">
+                        <form style="width: 100%;" method="post" action="{% url 'login' %}">
+                            {% csrf_token %}
+
+                            {% for message in messages %}
+                                <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}" role="alert">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
 
                             <div class="mb-4">
                                 <label class="form-label" for="form2Example18">
@@ -175,6 +183,9 @@
                                     type="text"
                                     id="form2Example18"
                                     class="form-control"
+                                    name="username"
+                                    autocomplete="username"
+                                    required
                                 />
                             </div>
 
@@ -187,25 +198,16 @@
                                     type="password"
                                     id="form2Example28"
                                     class="form-control"
-                                />
-                            </div>
-
-                            <div class="mb-4">
-                                <label class="form-label" for="form2Example29">
-                                    Password
-                                </label>
-
-                                <input
-                                    type="password"
-                                    id="form2Example29"
-                                    class="form-control"
+                                    name="password"
+                                    autocomplete="current-password"
+                                    required
                                 />
                             </div>
 
                             <div class="mb-4">
                                 <button
                                     class="btn login-btn"
-                                    type="button">
+                                    type="submit">
                                     Login
                                 </button>
                             </div>
@@ -219,7 +221,7 @@
                             <div class="text-center">
                                 <p class="register-text">
                                     Don't have an account?
-                                    <a href="#!" class="register-link">
+                                    <a href="{% url 'register' %}" class="register-link">
                                         Register here
                                     </a>
                                 </p>

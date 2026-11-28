@@ -8,7 +8,26 @@ from django import forms
 
 from .models import Contact
 
+# Authentication imports
+from django.contrib import messages
+from django.contrib.auth import authenticate, login
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.core.exceptions import PermissionDenied
+from functools import wraps
+
+
 # Create your views here.
+
+def admin_required(view_func):
+    @login_required(login_url='login')
+    @wraps(view_func)
+    def wrapped(request, *args, **kwargs):
+        if not (request.user.is_staff or request.user.is_superuser):
+            raise PermissionDenied
+        return view_func(request, *args, **kwargs)
+    return wrapped
+
 
 def error(request):
     return render(request, 'error.html')
@@ -19,6 +38,7 @@ def details(request):
 def blog(request):
     return render(request, 'blog.html')
 
+@admin_required
 def delete(request, id):
     deleteappointment = Contact.objects.get(id=id)
     deleteappointment.delete()
@@ -50,6 +70,7 @@ class ContactForm(forms.ModelForm):
             'message': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
         }
 
+@admin_required
 def add_contact(request):
     # 2. Create an EMPTY form on GET request
     if request.method == 'POST':
@@ -66,10 +87,12 @@ def add_contact(request):
     }
     return render(request, 'add_contact.html', context)
 
+@admin_required
 def show(request):
     all = Contact.objects.all()
     return render(request, 'show.html', {'all': all})
 
+@admin_required
 def edit(request, id):
     contactinfo = Contact.objects.get(id=id)
     if request.method == 'POST':
@@ -90,6 +113,7 @@ def service(request):
 def starter(request):
     return render(request, 'starter-page.html')
 
+@admin_required
 def edit(request, id):
     contactinfo = Contact.objects.get(id=id)
     if request.method == 'POST':
@@ -103,8 +127,27 @@ def edit(request, id):
         return render(request, 'edit.html', {'contactinfo': contactinfo})
     
 def register(request):
-    return render(request, 'register.html')
+    form = UserCreationForm(
+        request.POST if request.method == 'POST' else None
+    )
+    if request.method == 'POST':
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Account created successfully. Please log in.")
+            return redirect('login')
+    return render(request, 'register.html', {'form': form})
 
 def login_view(request):
+    if request.method == 'POST':
+        username = request.POST.get('username', '')
+        password = request.POST.get('password', '')
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            login(request, user)
+            if user.is_staff or user.is_superuser:
+                return redirect('show')
+            return redirect('index')
+        else:
+            messages.error(request, "Invalid username or password")
     return render(request, 'login.html')
     

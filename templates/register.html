@@ -14,6 +14,7 @@
         body {
             background-color: #f4f7fb;
             font-family: Arial, sans-serif;
+            color: #26364d;
         }
 
         .register-section {
@@ -29,7 +30,7 @@
         }
 
         .register-title {
-            color: #37517e;
+            color: #243b63;
             font-weight: 700;
         }
 
@@ -41,23 +42,23 @@
         }
 
         .form-control:focus {
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.18);
+            border-color: #075985;
+            box-shadow: 0 0 0 0.2rem rgba(7, 89, 133, 0.18);
         }
 
         .form-label {
-            color: #37517e;
+            color: #243b63;
             font-weight: 600;
         }
 
         .form-icon {
-            color: #37517e;
+            color: #243b63;
             font-size: 20px;
             width: 25px;
         }
 
         .register-btn {
-            background-color: #37517e;
+            background-color: #075985;
             border: none;
             color: white;
             padding: 12px 35px;
@@ -67,19 +68,19 @@
         }
 
         .register-btn:hover {
-            background-color: #263f65;
+            background-color: #064f74;
             color: white;
             transform: translateY(-2px);
         }
 
         .terms-link {
-            color: #0284c7;
+            color: #075985;
             text-decoration: none;
             font-weight: 600;
         }
 
         .terms-link:hover {
-            color: #37517e;
+            color: #243b63;
             text-decoration: underline;
         }
 
@@ -89,19 +90,19 @@
         }
 
         .login-text {
-            color: #64748b;
+            color: #5e6b7d;
             text-align: center;
             margin-top: 15px;
         }
 
         .login-text a {
-            color: #37517e;
+            color: #075985;
             font-weight: 600;
             text-decoration: none;
         }
 
         .login-text a:hover {
-            color: #0284c7;
+            color: #064f74;
         }
 
         @media (max-width: 768px) {
@@ -136,7 +137,15 @@
                                     Create Account
                                 </h1>
 
-                                <form class="mx-1 mx-md-4">
+                                <form class="mx-1 mx-md-4" method="post" action="{% url 'register' %}">
+                                    {% csrf_token %}
+
+                                    {% if form.errors %}
+                                        <div class="alert alert-danger" role="alert">
+                                            Please correct the following:
+                                            {{ form.errors }}
+                                        </div>
+                                    {% endif %}
 
                                     <!-- Username -->
                                     <div class="d-flex align-items-center mb-4">
@@ -151,6 +160,10 @@
                                                 type="text"
                                                 id="username"
                                                 class="form-control"
+                                                name="username"
+                                                value="{{ form.username.value|default_if_none:'' }}"
+                                                autocomplete="username"
+                                                required
                                                 placeholder="Enter your username"
                                             >
                                         </div>
@@ -167,8 +180,11 @@
 
                                             <input
                                                 type="password"
-                                                id="password"
+                                                id="password1"
                                                 class="form-control"
+                                                name="password1"
+                                                autocomplete="new-password"
+                                                required
                                                 placeholder="Enter your password"
                                             >
                                         </div>
@@ -185,8 +201,11 @@
 
                                             <input
                                                 type="password"
-                                                id="confirm-password"
+                                                id="password2"
                                                 class="form-control"
+                                                name="password2"
+                                                autocomplete="new-password"
+                                                required
                                                 placeholder="Confirm your password"
                                             >
                                         </div>
@@ -210,14 +229,14 @@
 
                                     <!-- Register Button -->
                                     <div class="d-flex justify-content-center mb-3">
-                                        <button type="button" class="btn register-btn btn-lg">
+                                        <button type="submit" class="btn register-btn btn-lg">
                                             Register
                                         </button>
                                     </div>
 
                                     <p class="login-text">
                                         Already have an account?
-                                        <a href="#">Login here</a>
+                                        <a href="{% url 'login' %}">Login here</a>
                                     </p>
 
                                 </form>

@@ -16,6 +16,7 @@ urlpatterns = [
     path('edit/<int:id>/', views.edit, name='edit'),
     path('add/', views.add_contact, name='add'),
     path('admin/', admin.site.urls),
-    path('', views.register, name='register'),
+    path('register/', views.register, name='register'),
+    path('', views.register, name='home-register'),
     path('login/', views.login_view, name='login'),
 ]

@@ -20,9 +20,9 @@
 /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
 :root { 
   --background-color: #ffffff; /* Background color for the entire website, including individual sections */
-  --default-color: var(--default-color); /* Default color used for the majority of the text content across the entire website */
-  --heading-color: #37517e; /* Color for headings, subheadings and title throughout the website */
-  --accent-color: var(--accent-color); /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
+  --default-color: #26364d; /* Default color used for the majority of the text content across the entire website */
+  --heading-color: #243b63; /* Color for headings, subheadings and title throughout the website */
+  --accent-color: #075985; /* Accent color that represents your brand on the website. It's used for buttons, links, and other elements that need to stand out */
   --surface-color: #ffffff; /* The surface color is used as a background of boxed elements within sections, such as cards, icon boxes, or other elements that require a visual separation from the global background. */
   --contrast-color: #ffffff; /* Contrast color for text, ensuring readability against backgrounds of accent, heading, or default colors. */
 }
@@ -41,15 +41,15 @@
 
 .light-background {
   --background-color: #f5f6f8;
-  --surface-color: var(--accent-color);
+  --surface-color: #ffffff;
 }
 
 .dark-background {
-  --background-color: var(--heading-color);
-  --default-color: var(--accent-color);
-  --heading-color: var(--accent-color);
-  --surface-color: #4668a2;
-  --contrast-color: var(--accent-color);
+  --background-color: #243b63;
+  --default-color: #f7f9fc;
+  --heading-color: #ffffff;
+  --surface-color: #37517e;
+  --contrast-color: #ffffff;
 }
 
 /* Smooth scroll */
@@ -882,8 +882,9 @@ section,
 }
 
 .hero .btn-get-started {
-  color: var(--contrast-color);
-  background: var(--accent-color);
+  color: #082f49;
+  background: #38bdf8;
+  border: 2px solid #38bdf8;
   font-family: var(--heading-font);
   font-weight: 500;
   font-size: 15px;
@@ -895,20 +896,21 @@ section,
 }
 
 .hero .btn-get-started:hover {
-  color: var(--contrast-color);
-  background: color-mix(in srgb, var(--accent-color), transparent 15%);
+  color: #082f49;
+  background: #7dd3fc;
+  border-color: #7dd3fc;
 }
 
 .hero .btn-watch-video {
   font-size: 16px;
   transition: 0.5s;
   margin-left: 25px;
-  color: var(--default-color);
+  color: #ffffff;
   font-weight: 600;
 }
 
 .hero .btn-watch-video i {
-  color: var(--contrast-color);
+  color: #38bdf8;
   font-size: 32px;
   transition: 0.3s;
   line-height: 0;
@@ -916,11 +918,11 @@ section,
 }
 
 .hero .btn-watch-video:hover {
-  color: var(--accent-color);
+  color: #7dd3fc;
 }
 
 .hero .btn-watch-video:hover i {
-  color: color-mix(in srgb, var(--accent-color), transparent 15%);
+  color: #bae6fd;
 }
 
 .hero .animated {
@@ -1412,7 +1414,10 @@ section,
 
 .call-to-action:before {
   content: "";
-  background: color-mix(in srgb, var(--background-color), transparent 35%);
+  background: linear-gradient(
+    rgba(15, 35, 64, 0.78),
+    rgba(15, 35, 64, 0.78)
+  );
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -1424,13 +1429,16 @@ section,
 }
 
 .call-to-action h3 {
-  color: var(--default-color);
+  color: #ffffff;
   font-size: 28px;
   font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
 }
 
 .call-to-action p {
-  color: var(--default-color);
+  color: #ffffff;
+  font-weight: 500;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
 }
 
 .call-to-action .cta-btn {
@@ -1443,13 +1451,15 @@ section,
   border-radius: 50px;
   transition: 0.5s;
   margin: 10px;
-  border: 2px solid var(--contrast-color);
-  color: var(--contrast-color);
+  border: 2px solid #38bdf8;
+  background: #38bdf8;
+  color: #082f49;
 }
 
 .call-to-action .cta-btn:hover {
-  background: var(--accent-color);
-  border: 2px solid var(--accent-color);
+  background: #7dd3fc;
+  border: 2px solid #7dd3fc;
+  color: #082f49;
 }
 
 /*--------------------------------------------------------------
